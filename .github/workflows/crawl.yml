@@ -1,8 +1,9 @@
 name: Steam Rank Crawler
 
+# Scheduled by the maets worker's Cloudflare cron (08:00 Asia/Taipei), an hour before Steam Watch and
+# WL Rank Growth read these CSVs. GitHub's own schedule ran 5-20 hours late. Don't add it back: the growth
+# CSVs diff against the previous run, so a second run in a day would zero them out.
 on:
-  schedule:
-    - cron: "0 0 * * *"
   workflow_dispatch:
 
 jobs:
